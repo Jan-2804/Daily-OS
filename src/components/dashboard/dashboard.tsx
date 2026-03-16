@@ -11,6 +11,11 @@ import { ScrollArea } from '@/components/ui/scroll-area'
 import { cn } from '@/lib/utils'
 import { DailyOverview } from './daily-overview'
 import { QuickAdd, QuickAddInline } from './quick-add'
+import { ThemeToggle } from '@/components/shared/theme-toggle'
+import { WeatherWidget } from '@/components/shared/weather-widget'
+import { MotivationalQuote } from '@/components/shared/motivational-quote'
+import { OnboardingModal } from '@/components/shared/onboarding'
+import { Confetti } from '@/components/shared/confetti'
 import {
   CheckCircle2,
   Circle,
@@ -27,7 +32,8 @@ import {
   Zap,
   TrendingUp,
   Sparkles,
-  Coffee
+  Coffee,
+  Download,
 } from 'lucide-react'
 import type { Task, Habit, TaskPriority } from '@/types'
 
@@ -49,6 +55,8 @@ export function Dashboard() {
   } = useFocusStore()
   const { addNotification } = useUIStore()
   const { addPoints } = useGamificationStore()
+
+  const [showConfetti, setShowConfetti] = useState(false)
 
   const todayTasks = useMemo(() => getTodayTasks(), [getTodayTasks])
   const pendingTasks = todayTasks.filter(t => !t.completed)
@@ -84,10 +92,11 @@ export function Dashboard() {
     } else {
       completeTask(task.id)
       addPoints(10)
+      setShowConfetti(true)
       addNotification({
         type: 'success',
         title: 'Aufgabe erledigt!',
-        message: `+10 XP fur "${task.title}"`,
+        message: `+10 XP für "${task.title}"`,
       })
     }
   }
@@ -100,10 +109,11 @@ export function Dashboard() {
     } else {
       logHabit(habit.id, new Date())
       addPoints(15)
+      setShowConfetti(true)
       addNotification({
         type: 'success',
         title: 'Habit erledigt!',
-        message: `+15 XP fur "${habit.name}"`,
+        message: `+15 XP für "${habit.name}"`,
       })
     }
   }
@@ -135,6 +145,12 @@ export function Dashboard() {
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950">
+      {/* Confetti Animation */}
+      <Confetti trigger={showConfetti} onComplete={() => setShowConfetti(false)} />
+      
+      {/* Onboarding */}
+      <OnboardingModal />
+
       {/* Main Content */}
       <div className="md:pl-[280px]">
         <main className="p-4 md:p-6 pb-24">
@@ -144,13 +160,44 @@ export function Dashboard() {
             animate={{ opacity: 1, y: 0 }}
             className="mb-6"
           >
-            <h1 className="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white">
-              Dashboard
-            </h1>
-            <p className="text-slate-500 dark:text-slate-400 mt-1">
-              Dein produktiver Tag beginnt hier
-            </p>
+            <div className="flex items-center justify-between">
+              <div>
+                <h1 className="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white">
+                  Dashboard
+                </h1>
+                <p className="text-slate-500 dark:text-slate-400 mt-1">
+                  Dein produktiver Tag beginnt hier
+                </p>
+              </div>
+              <div className="flex items-center gap-2">
+                <ThemeToggle />
+                <Button asChild variant="outline" size="sm" className="gap-2">
+                  <a href="/download">
+                    <Download className="w-4 h-4" />
+                    <span className="hidden sm:inline">Download</span>
+                  </a>
+                </Button>
+              </div>
+            </div>
           </motion.div>
+
+          {/* Top Row - Weather & Quote */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+            <motion.div
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 0.1 }}
+            >
+              <WeatherWidget />
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 0.2 }}
+            >
+              <MotivationalQuote />
+            </motion.div>
+          </div>
 
           {/* Grid Layout */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 md:gap-6">
@@ -159,7 +206,7 @@ export function Dashboard() {
               className="lg:col-span-1"
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.1 }}
+              transition={{ delay: 0.3 }}
             >
               <DailyOverview />
             </motion.div>
@@ -169,7 +216,7 @@ export function Dashboard() {
               className="lg:col-span-1"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
+              transition={{ delay: 0.4 }}
             >
               <Card className="h-full border-0 shadow-lg">
                 <CardHeader className="pb-3">
@@ -254,7 +301,7 @@ export function Dashboard() {
                             <CheckCircle2 className="w-6 h-6 text-slate-400" />
                           </div>
                           <p className="text-sm text-slate-500 dark:text-slate-400">
-                            Keine Aufgaben fur heute
+                            Keine Aufgaben für heute
                           </p>
                         </div>
                       )}
@@ -277,7 +324,7 @@ export function Dashboard() {
               <motion.div
                 initial={{ opacity: 0, x: 20 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.3 }}
+                transition={{ delay: 0.5 }}
               >
                 <Card className="border-0 shadow-lg overflow-hidden">
                   <CardHeader className="pb-3">
@@ -399,7 +446,7 @@ export function Dashboard() {
               <motion.div
                 initial={{ opacity: 0, x: 20 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.4 }}
+                transition={{ delay: 0.6 }}
               >
                 <Card className="border-0 shadow-lg">
                   <CardHeader className="pb-3">
@@ -496,7 +543,7 @@ export function Dashboard() {
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.5 }}
+                transition={{ delay: 0.7 }}
               >
                 <Card className="border-0 shadow-lg bg-gradient-to-br from-emerald-500 to-teal-600 text-white">
                   <CardContent className="p-4">
@@ -528,35 +575,6 @@ export function Dashboard() {
               </motion.div>
             </div>
           </div>
-
-          {/* AI Suggestion Card */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.6 }}
-            className="mt-6"
-          >
-            <Card className="border-0 shadow-lg bg-gradient-to-r from-slate-900 to-slate-800 text-white overflow-hidden">
-              <CardContent className="p-6">
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-500 flex items-center justify-center flex-shrink-0">
-                    <Sparkles className="w-6 h-6 text-white" />
-                  </div>
-                  <div className="flex-1">
-                    <h3 className="font-semibold text-lg mb-1">KI-Tipp des Tages</h3>
-                    <p className="text-slate-300 text-sm">
-                      Basierend auf deinen Aufgaben und Gewohnheiten empfehle ich dir, 
-                      die wichtigen Aufgaben am Morgen zu erledigen, wenn deine Energie am hochsten ist.
-                      Starte mit der wichtigen Aufgabe "{pendingTasks[0]?.title || 'deiner Wahl'}" fur maximale Produktivitat.
-                    </p>
-                  </div>
-                  <Button variant="outline" size="sm" className="bg-white/10 border-white/20 text-white hover:bg-white/20">
-                    Mehr Tipps
-                  </Button>
-                </div>
-              </CardContent>
-            </Card>
-          </motion.div>
         </main>
       </div>
 

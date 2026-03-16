@@ -245,3 +245,13 @@ Read more: https://nextjs.org/docs/app/api-reference/config/next-config-js/allow
  GET / 200 in 45ms (compile: 6ms, render: 40ms)
  GET / 200 in 54ms (compile: 6ms, render: 48ms)
  GET / 200 in 66ms (compile: 5ms, render: 62ms)
+ GET / 200 in 58ms (compile: 3ms, render: 56ms)
+ GET / 200 in 60ms (compile: 8ms, render: 52ms)
+ GET / 200 in 58ms (compile: 7ms, render: 52ms)
+ GET / 200 in 55ms (compile: 6ms, render: 49ms)
+ GET / 200 in 53ms (compile: 6ms, render: 48ms)
+ GET / 200 in 55ms (compile: 2ms, render: 53ms)
+✓ Compiled in 202ms
+ GET / 200 in 244ms (compile: 53ms, render: 191ms)
+✓ Compiled in 202ms
+✓ Compiled in 171ms
