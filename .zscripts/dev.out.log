@@ -196,3 +196,12 @@ Use 'kill 325' to stop it.
  GET / 200 in 86ms (compile: 6ms, render: 80ms)
 ⚠ Cross origin request detected from preview-chat-e16dd9b1-4c1c-4b7d-9a6a-16468cd2f247.space.z.ai to /_next/* resource. In a future major version of Next.js, you will need to explicitly configure "allowedDevOrigins" in next.config to allow this.
 Read more: https://nextjs.org/docs/app/api-reference/config/next-config-js/allowedDevOrigins
+ GET / 200 in 60ms (compile: 4ms, render: 57ms)
+ GET / 200 in 56ms (compile: 3ms, render: 53ms)
+ GET / 200 in 54ms (compile: 4ms, render: 50ms)
+ GET / 200 in 65ms (compile: 4ms, render: 62ms)
+ GET / 200 in 58ms (compile: 4ms, render: 55ms)
+ GET / 200 in 47ms (compile: 2ms, render: 44ms)
+ GET / 200 in 51ms (compile: 3ms, render: 48ms)
+ GET / 200 in 54ms (compile: 2ms, render: 51ms)
+ GET / 200 in 49ms (compile: 3ms, render: 47ms)
