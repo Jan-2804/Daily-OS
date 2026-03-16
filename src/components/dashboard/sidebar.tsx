@@ -23,7 +23,8 @@ import {
   Trophy,
   Star,
   ChevronRight,
-  Sparkles
+  Sparkles,
+  Download
 } from 'lucide-react'
 import type { ActiveModule } from '@/types'
 
@@ -197,6 +198,23 @@ function NavContent({ activeModule, onNavClick, points, level, levelProgress, po
             </p>
           </div>
           <Zap className="w-4 h-4 text-amber-500" />
+        </motion.div>
+
+        {/* Download Button */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.3, delay: 0.6 }}
+        >
+          <Button
+            asChild
+            className="w-full gap-2 bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white"
+          >
+            <a href="/download">
+              <Download className="w-4 h-4" />
+              App herunterladen
+            </a>
+          </Button>
         </motion.div>
       </div>
     </div>
