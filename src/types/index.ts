@@ -562,7 +562,7 @@ export interface Notification {
   duration?: number
 }
 
-export type ActiveModule = 'dashboard' | 'tasks' | 'habits' | 'journal' | 'focus' | 'calendar' | 'stats' | 'settings'
+export type ActiveModule = 'dashboard' | 'tasks' | 'habits' | 'journal' | 'focus' | 'calendar' | 'ai-chat' | 'learning' | 'stats' | 'settings'
 
 // ============================================
 // FILTER & SORT TYPES

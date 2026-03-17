@@ -24,26 +24,32 @@ import {
   Star,
   ChevronRight,
   Sparkles,
-  Download
+  Download,
+  MessageSquare,
+  GraduationCap
 } from 'lucide-react'
 import type { ActiveModule } from '@/types'
+import Link from 'next/link'
 
 interface NavItem {
   id: ActiveModule
   label: string
   icon: React.ReactNode
   color: string
+  href: string
 }
 
 const navItems: NavItem[] = [
-  { id: 'dashboard', label: 'Dashboard', icon: <LayoutDashboard className="h-5 w-5" />, color: 'text-emerald-500' },
-  { id: 'tasks', label: 'Aufgaben', icon: <CheckSquare className="h-5 w-5" />, color: 'text-amber-500' },
-  { id: 'habits', label: 'Habits', icon: <Target className="h-5 w-5" />, color: 'text-violet-500' },
-  { id: 'journal', label: 'Journal', icon: <BookOpen className="h-5 w-5" />, color: 'text-rose-500' },
-  { id: 'focus', label: 'Fokus', icon: <Timer className="h-5 w-5" />, color: 'text-cyan-500' },
-  { id: 'calendar', label: 'Kalender', icon: <Calendar className="h-5 w-5" />, color: 'text-orange-500' },
-  { id: 'stats', label: 'Statistiken', icon: <BarChart3 className="h-5 w-5" />, color: 'text-teal-500' },
-  { id: 'settings', label: 'Einstellungen', icon: <Settings className="h-5 w-5" />, color: 'text-slate-500' },
+  { id: 'dashboard', label: 'Dashboard', icon: <LayoutDashboard className="h-5 w-5" />, color: 'text-emerald-500', href: '/' },
+  { id: 'tasks', label: 'Aufgaben', icon: <CheckSquare className="h-5 w-5" />, color: 'text-amber-500', href: '/aufgaben' },
+  { id: 'habits', label: 'Habits', icon: <Target className="h-5 w-5" />, color: 'text-violet-500', href: '/habits' },
+  { id: 'journal', label: 'Journal', icon: <BookOpen className="h-5 w-5" />, color: 'text-rose-500', href: '/journal' },
+  { id: 'focus', label: 'Fokus', icon: <Timer className="h-5 w-5" />, color: 'text-cyan-500', href: '/fokus' },
+  { id: 'calendar', label: 'Kalender', icon: <Calendar className="h-5 w-5" />, color: 'text-orange-500', href: '/kalender' },
+  { id: 'ai-chat', label: 'KI-Chat', icon: <MessageSquare className="h-5 w-5" />, color: 'text-violet-500', href: '/ki-chat' },
+  { id: 'learning', label: 'Lernen', icon: <GraduationCap className="h-5 w-5" />, color: 'text-amber-500', href: '/lernen' },
+  { id: 'stats', label: 'Statistiken', icon: <BarChart3 className="h-5 w-5" />, color: 'text-teal-500', href: '/statistiken' },
+  { id: 'settings', label: 'Einstellungen', icon: <Settings className="h-5 w-5" />, color: 'text-slate-500', href: '/einstellungen' },
 ]
 
 interface NavContentProps {
@@ -95,38 +101,40 @@ function NavContent({ activeModule, onNavClick, points, level, levelProgress, po
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.3, delay: index * 0.05 }}
               >
-                <Button
-                  variant="ghost"
-                  className={cn(
-                    "w-full justify-start gap-3 px-3 py-2.5 h-auto font-normal transition-all duration-200",
-                    isActive
-                      ? "bg-slate-100 dark:bg-slate-800 shadow-sm"
-                      : "hover:bg-slate-50 dark:hover:bg-slate-800/50"
-                  )}
-                  onClick={() => onNavClick(item.id)}
-                >
-                  <span className={cn(
-                    "transition-colors duration-200",
-                    isActive ? item.color : "text-slate-400"
-                  )}>
-                    {item.icon}
-                  </span>
-                  <span className={cn(
-                    "flex-1 text-left transition-colors duration-200",
-                    isActive
-                      ? "text-slate-900 dark:text-white font-medium"
-                      : "text-slate-600 dark:text-slate-400"
-                  )}>
-                    {item.label}
-                  </span>
-                  {isActive && (
-                    <motion.div
-                      layoutId="activeIndicator"
-                      className="w-1.5 h-1.5 rounded-full bg-emerald-500"
-                      transition={{ type: "spring", stiffness: 500, damping: 30 }}
-                    />
-                  )}
-                </Button>
+                <Link href={item.href}>
+                  <Button
+                    variant="ghost"
+                    className={cn(
+                      "w-full justify-start gap-3 px-3 py-2.5 h-auto font-normal transition-all duration-200",
+                      isActive
+                        ? "bg-slate-100 dark:bg-slate-800 shadow-sm"
+                        : "hover:bg-slate-50 dark:hover:bg-slate-800/50"
+                    )}
+                    onClick={() => onNavClick(item.id)}
+                  >
+                    <span className={cn(
+                      "transition-colors duration-200",
+                      isActive ? item.color : "text-slate-400"
+                    )}>
+                      {item.icon}
+                    </span>
+                    <span className={cn(
+                      "flex-1 text-left transition-colors duration-200",
+                      isActive
+                        ? "text-slate-900 dark:text-white font-medium"
+                        : "text-slate-600 dark:text-slate-400"
+                    )}>
+                      {item.label}
+                    </span>
+                    {isActive && (
+                      <motion.div
+                        layoutId="activeIndicator"
+                        className="w-1.5 h-1.5 rounded-full bg-emerald-500"
+                        transition={{ type: "spring", stiffness: 500, damping: 30 }}
+                      />
+                    )}
+                  </Button>
+                </Link>
               </motion.div>
             )
           })}
